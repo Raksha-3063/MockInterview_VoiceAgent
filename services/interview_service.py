@@ -2,12 +2,13 @@ import os
 from services.gemini_service import GeminiService
 from services.report_service import ReportService
 
+from models.interview_session import InterviewSession
+
 class InterviewService:
-    def __init__(self, role: str, gemini_service: GeminiService, report_service: ReportService, resume_text: str = None):
-        self.role = role
+    def __init__(self, session: InterviewSession, gemini_service: GeminiService, report_service: ReportService):
+        self.session = session
         self.gemini_service = gemini_service
         self.report_service = report_service
-        self.resume_text = resume_text
         
         self.max_questions = 5
         self.current_question_number = 1
@@ -50,8 +51,8 @@ class InterviewService:
         
         # Prepare resume context string
         resume_context = ""
-        if self.resume_text:
-            resume_context = f"\nCandidate's Resume Text for Personalization:\n---\n{self.resume_text}\n---\n"
+        if self.session.resume_text:
+            resume_context = f"\nCandidate's Resume Text for Personalization:\n---\n{self.session.resume_text}\n---\n"
 
         # Prepare facts context
         facts_context = "None yet."
@@ -60,7 +61,7 @@ class InterviewService:
 
         # Fill in the placeholders
         prompt_text = interviewer_prompt_template.format(
-            role=self.role,
+            role=self.session.role,
             question_number=self.current_question_number,
             history=self.format_history(),
             user_response=user_response if user_response else "N/A - Start the interview with the first question.",
@@ -100,12 +101,25 @@ class InterviewService:
         feedback_prompt_template = self.prompts_cache["feedback"]
         
         prompt_text = feedback_prompt_template.format(
-            role=self.role,
+            role=self.session.role,
             transcript=self.format_history()
         )
         
-        report_content = self.gemini_service.generate_feedback(prompt_text)
+        raw_json_response = self.gemini_service.generate_feedback(prompt_text)
         
-        # Save the report
-        saved_path = self.report_service.save_report(self.role, report_content)
+        import json
+        try:
+            clean_json = raw_json_response.replace('```json', '').replace('```', '').strip()
+            llm_evaluation = json.loads(clean_json)
+        except Exception as e:
+            print(f"[InterviewService Error] Failed to parse evaluation JSON: {e}")
+            llm_evaluation = {}
+            
+        # Save the report using the structured data
+        saved_path = self.report_service.generate_professional_report(
+            session=self.session,
+            llm_evaluation=llm_evaluation,
+            transcript=self.format_history(),
+            facts=self.facts
+        )
         return saved_path

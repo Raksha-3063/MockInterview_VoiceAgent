@@ -1,6 +1,8 @@
 import os
 import sys
+from datetime import datetime
 from dotenv import load_dotenv
+from models.interview_session import InterviewSession
 from services.interview_service import InterviewService
 from services.gemini_service import GeminiService
 from services.report_service import ReportService
@@ -40,7 +42,11 @@ def main():
         sys.exit(1)
         
     print_separator()
-    print(f"Starting mock interview for: {role}")
+    candidate_name = input("Enter your name: ").strip()
+    if not candidate_name:
+        candidate_name = "Candidate"
+    
+    print(f"\nStarting mock interview for: {role}")
     print("The AI will ask you 5 questions. Please speak your answers into the microphone.")
     print("Let's begin!")
     print_separator()
@@ -69,13 +75,20 @@ def main():
     except Exception as e:
         print(f"ERROR: Failed to initialize Speech-to-Text service: {e}")
         sys.exit(1)
+        
+    session = InterviewSession(
+        candidate_name=candidate_name,
+        role=role,
+        date_time=datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+        resume_uploaded=bool(resume_text),
+        resume_text=resume_text
+    )
     
     # Initialize the InterviewService with dependencies injected
     interview_service = InterviewService(
-        role=role,
+        session=session,
         gemini_service=gemini_service,
-        report_service=report_service,
-        resume_text=resume_text
+        report_service=report_service
     )
     
     user_response = None

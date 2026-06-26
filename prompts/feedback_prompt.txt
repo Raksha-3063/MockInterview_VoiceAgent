@@ -6,31 +6,21 @@ Below is the transcript of the interview:
 {transcript}
 ---
 
-Your task is to evaluate the candidate's performance based on their answers and provide a final feedback report.
-Format your response exactly using the following markdown structure:
+Your task is to evaluate the candidate's performance based on their answers and provide a highly structured JSON evaluation.
+You MUST return your response as raw, valid JSON matching exactly the keys below. Do not wrap it in markdown code blocks.
 
-# Interview Feedback: {role}
-
-## Structured Evaluation
-Please score the candidate out of 10 for the following categories, and provide a 1-sentence justification for each score:
-- **Technical Knowledge:** [Score/10] - [Justification]
-- **Communication Skills:** [Score/10] - [Justification]
-- **Problem Solving:** [Score/10] - [Justification]
-- **Confidence:** [Score/10] - [Justification]
-
-**Overall Score:** [Total Score/100] (Combine the factors above to give a holistic rating)
-
-## Strengths
-- [Point 1]
-- [Point 2]
-(List 2-4 strengths demonstrated by the candidate based on their answers)
-
-## Weaknesses
-- [Point 1]
-- [Point 2]
-(List 1-3 areas where the candidate struggled, gave incomplete answers, or lacked depth)
-
-## Suggestions for Improvement
-- [Suggestion 1]
-- [Suggestion 2]
-(Provide 2-3 actionable, concrete suggestions for how the candidate can improve before their real interview)
+{
+  "candidate_summary": "A 2-3 sentence professional summary of the candidate's performance.",
+  "resume_highlights": "Briefly note how their resume aligns with the role, if applicable.",
+  "overall_score": 85,
+  "technical_score": 80,
+  "communication_score": 90,
+  "confidence_score": 85,
+  "problem_solving_score": 80,
+  "technical_evaluation": "A paragraph evaluating their technical depth and understanding.",
+  "strengths": ["Strength 1", "Strength 2", "Strength 3"],
+  "weaknesses": ["Weakness 1", "Weakness 2"],
+  "learning_roadmap": ["Actionable step 1", "Actionable step 2", "Actionable step 3"],
+  "recommended_topics": ["Topic 1 to study", "Topic 2 to study"],
+  "hiring_recommendation": "Strong Hire / Hire / Leaning Hire / No Hire, with a brief 1-sentence justification."
+}
