@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 from services.interview_service import InterviewService
 from services.gemini_service import GeminiService
 from services.report_service import ReportService
+from services.speech_to_text_service import SpeechToTextService
 
 def print_separator():
     print("\n" + "=" * 50 + "\n")
@@ -38,13 +39,18 @@ def main():
         
     print_separator()
     print(f"Starting mock interview for: {role}")
-    print("The AI will ask you 5 questions. Please type your answers and press Enter.")
+    print("The AI will ask you 5 questions. Please speak your answers into the microphone.")
     print("Let's begin!")
     print_separator()
     
     # Initialize dependencies
     gemini_service = GeminiService()
     report_service = ReportService()
+    try:
+        stt_service = SpeechToTextService()
+    except Exception as e:
+        print(f"ERROR: Failed to initialize Speech-to-Text service: {e}")
+        sys.exit(1)
     
     # Initialize the InterviewService with dependencies injected
     interview_service = InterviewService(
@@ -63,9 +69,16 @@ def main():
         ai_question = interview_service.get_next_question(user_response)
         print(f"\nInterviewer:\n{ai_question}\n")
         
-        # Get user answer (except after the final question, although we don't strictly need 
-        # to answer the 5th question if it's the end, but usually interviews require answering it.)
-        user_response = input("Your answer: ").strip()
+        # Get user answer using Speech-to-Text
+        user_response = ""
+        while not user_response:
+            print("Please speak your answer...")
+            user_response = stt_service.record_and_transcribe()
+            
+            if not user_response:
+                print("⚠️ Could not hear you clearly or an error occurred. Please try again.")
+        
+        print(f"You said: {user_response}")
         print_separator()
         
     print("Interview complete! The AI is now generating your feedback report. Please wait...\n")
