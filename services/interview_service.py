@@ -13,6 +13,12 @@ class InterviewService:
         
         # Keep a transcript of what was said for Gemini context and feedback
         self.history = []
+        
+        # Cache prompts in memory upon initialization
+        self.prompts_cache = {
+            "interviewer": self._load_prompt("interviewer_prompt.txt"),
+            "feedback": self._load_prompt("feedback_prompt.txt")
+        }
 
     def _load_prompt(self, filename: str) -> str:
         prompt_path = os.path.join(os.path.dirname(__file__), "..", "prompts", filename)
@@ -36,7 +42,7 @@ class InterviewService:
         if user_response:
             self.history.append({"speaker": "Candidate", "text": user_response})
 
-        interviewer_prompt_template = self._load_prompt("interviewer_prompt.txt")
+        interviewer_prompt_template = self.prompts_cache["interviewer"]
         
         # Fill in the placeholders
         prompt_text = interviewer_prompt_template.format(
@@ -60,7 +66,7 @@ class InterviewService:
         """
         Called after all questions have been asked. Uses the feedback prompt to evaluate the candidate.
         """
-        feedback_prompt_template = self._load_prompt("feedback_prompt.txt")
+        feedback_prompt_template = self.prompts_cache["feedback"]
         
         prompt_text = feedback_prompt_template.format(
             role=self.role,
