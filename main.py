@@ -5,6 +5,7 @@ from services.interview_service import InterviewService
 from services.gemini_service import GeminiService
 from services.report_service import ReportService
 from services.speech_to_text_service import SpeechToTextService
+from services.elevenlabs_service import ElevenLabsService
 
 def print_separator():
     print("\n" + "=" * 50 + "\n")
@@ -46,6 +47,7 @@ def main():
     # Initialize dependencies
     gemini_service = GeminiService()
     report_service = ReportService()
+    tts_service = ElevenLabsService()
     try:
         stt_service = SpeechToTextService()
     except Exception as e:
@@ -68,6 +70,9 @@ def main():
         # Get question from AI
         ai_question = interview_service.get_next_question(user_response)
         print(f"\nInterviewer:\n{ai_question}\n")
+        
+        # Speak the question aloud
+        tts_service.speak(ai_question)
         
         # Get user answer using Speech-to-Text
         user_response = ""
