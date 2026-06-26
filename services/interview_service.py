@@ -3,10 +3,10 @@ from services.gemini_service import GeminiService
 from services.report_service import ReportService
 
 class InterviewService:
-    def __init__(self, role: str):
+    def __init__(self, role: str, gemini_service: GeminiService, report_service: ReportService):
         self.role = role
-        self.gemini_service = GeminiService()
-        self.report_service = ReportService()
+        self.gemini_service = gemini_service
+        self.report_service = report_service
         
         self.max_questions = 5
         self.current_question_number = 1

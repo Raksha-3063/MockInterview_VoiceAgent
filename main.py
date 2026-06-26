@@ -2,6 +2,8 @@ import os
 import sys
 from dotenv import load_dotenv
 from services.interview_service import InterviewService
+from services.gemini_service import GeminiService
+from services.report_service import ReportService
 
 def print_separator():
     print("\n" + "=" * 50 + "\n")
@@ -40,8 +42,16 @@ def main():
     print("Let's begin!")
     print_separator()
     
-    # Initialize the InterviewService
-    interview_service = InterviewService(role=role)
+    # Initialize dependencies
+    gemini_service = GeminiService()
+    report_service = ReportService()
+    
+    # Initialize the InterviewService with dependencies injected
+    interview_service = InterviewService(
+        role=role,
+        gemini_service=gemini_service,
+        report_service=report_service
+    )
     
     user_response = None
     
