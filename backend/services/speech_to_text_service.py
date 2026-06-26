@@ -1,4 +1,4 @@
-﻿import os
+import os
 from faster_whisper import WhisperModel
 
 class SpeechToTextService:
@@ -10,7 +10,7 @@ class SpeechToTextService:
         """
         Transcribes an uploaded audio file using local faster-whisper and returns the text.
         """
-        print(f"⚙️ Processing audio from {audio_path}...")
+        print(f"[STT] Processing audio from {audio_path}...")
         try:
             segments, info = self.model.transcribe(audio_path, beam_size=5)
             transcription = "".join([segment.text for segment in segments])

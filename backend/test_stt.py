@@ -21,9 +21,9 @@ def main():
         while True:
             text = stt_service.record_and_transcribe()
             if text:
-                print(f"\n✅ [You said]: {text}\n")
+                print(f"\n[You said]: {text}\n")
             else:
-                print("\n⚠️ [No audio detected or empty transcription]\n")
+                print("\n[No audio detected or empty transcription]\n")
     except KeyboardInterrupt:
         print("\n\nExiting test script. Goodbye!")
 

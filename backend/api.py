@@ -1,4 +1,4 @@
-﻿import os
+import os
 import uuid
 import tempfile
 import base64
@@ -14,6 +14,9 @@ from services.speech_to_text_service import SpeechToTextService
 from services.elevenlabs_service import ElevenLabsService
 from services.resume_parser_service import ResumeParserService
 
+from dotenv import load_dotenv
+
+load_dotenv()
 app = FastAPI(title="InterviewVoice AI API")
 
 # Configure CORS for the frontend

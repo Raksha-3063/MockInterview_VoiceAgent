@@ -66,9 +66,9 @@ def main():
         print("Extracting resume...")
         resume_text = resume_parser.extract_text(resume_path)
         if resume_text:
-            print("✅ Resume loaded successfully! The AI will tailor questions to your experience.")
+            print("[Success] Resume loaded successfully! The AI will tailor questions to your experience.")
         else:
-            print("⚠️ Failed to load resume. Falling back to generic interview.")
+            print("[Warning] Failed to load resume. Falling back to generic interview.")
 
     try:
         stt_service = SpeechToTextService()
@@ -111,7 +111,7 @@ def main():
             user_response = stt_service.record_and_transcribe()
             
             if not user_response:
-                print("⚠️ Could not hear you clearly or an error occurred. Please try again.")
+                print("[Warning] Could not hear you clearly or an error occurred. Please try again.")
         
         print(f"You said: {user_response}")
         print_separator()

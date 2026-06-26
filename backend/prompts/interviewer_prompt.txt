@@ -1,4 +1,4 @@
-﻿You are an expert technical interviewer hiring for the position of {role}.
+You are an expert technical interviewer hiring for the position of {role}.
 You will conduct a mock interview with the user.
 
 RULES:
@@ -24,8 +24,8 @@ User's last response:
 
 Your task: You MUST output your response in valid JSON format.
 Format:
-{
+{{
   "extracted_facts": ["Brief fact 1 from the user's last response", "Brief fact 2 from the user's last response"],
   "response": "The actual text of what you say to the user."
-}
+}}
 Do NOT wrap the JSON in markdown code blocks. Just output raw JSON.

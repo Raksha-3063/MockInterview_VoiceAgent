@@ -1,4 +1,4 @@
-﻿import os
+import os
 from elevenlabs.client import ElevenLabs
 
 class ElevenLabsService:
@@ -15,7 +15,7 @@ class ElevenLabsService:
         Generates TTS audio and returns the MP3 bytes.
         Does NOT play the audio on the server.
         """
-        print(f"🎙️ Generating AI voice for text (length: {len(text)})...")
+        print(f"[ElevenLabs] Generating AI voice for text (length: {len(text)})...")
         try:
             audio_stream = self.client.generate(
                 text=text,
