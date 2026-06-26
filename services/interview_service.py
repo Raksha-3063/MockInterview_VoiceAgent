@@ -15,6 +15,9 @@ class InterviewService:
         # Keep a transcript of what was said for Gemini context and feedback
         self.history = []
         
+        # Maintain structured conversational memory
+        self.facts = []
+        
         # Cache prompts in memory upon initialization
         self.prompts_cache = {
             "interviewer": self._load_prompt("interviewer_prompt.txt"),
@@ -50,19 +53,40 @@ class InterviewService:
         if self.resume_text:
             resume_context = f"\nCandidate's Resume Text for Personalization:\n---\n{self.resume_text}\n---\n"
 
+        # Prepare facts context
+        facts_context = "None yet."
+        if self.facts:
+            facts_context = "\n".join(f"- {fact}" for fact in self.facts)
+
         # Fill in the placeholders
         prompt_text = interviewer_prompt_template.format(
             role=self.role,
             question_number=self.current_question_number,
             history=self.format_history(),
             user_response=user_response if user_response else "N/A - Start the interview with the first question.",
-            resume_context=resume_context
+            resume_context=resume_context,
+            facts=facts_context
         )
 
         if self.current_question_number == 1:
-            ai_response = self.gemini_service.generate_first_question(prompt_text)
+            ai_response_raw = self.gemini_service.generate_first_question(prompt_text)
         else:
-            ai_response = self.gemini_service.generate_next_response(prompt_text)
+            ai_response_raw = self.gemini_service.generate_next_response(prompt_text)
+
+        # Parse JSON response
+        ai_response = ai_response_raw
+        import json
+        try:
+            # Clean up potential markdown formatting before parsing
+            clean_json = ai_response_raw.replace('```json', '').replace('```', '').strip()
+            data = json.loads(clean_json)
+            ai_response = data.get("response", ai_response_raw)
+            new_facts = data.get("extracted_facts", [])
+            if new_facts and isinstance(new_facts, list):
+                self.facts.extend(new_facts)
+        except Exception as e:
+            print(f"[InterviewService Warning] Could not parse structured JSON from LLM: {e}")
+            ai_response = ai_response_raw
 
         self.history.append({"speaker": "Interviewer", "text": ai_response})
         self.current_question_number += 1
