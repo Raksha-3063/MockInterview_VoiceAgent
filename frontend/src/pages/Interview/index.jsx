@@ -1,4 +1,4 @@
-﻿import React, { useState, useRef } from 'react';
+import React, { useState, useRef } from 'react';
 import { Card } from '../../components/ui/Card';
 import { Button } from '../../components/ui/Button';
 import { Mic, Square } from 'lucide-react';
@@ -98,14 +98,14 @@ export const VoiceInterview = () => {
         <div className="flex items-center justify-between">
           <div className="flex gap-2">
             {Array.from({ length: maxQuestions }).map((_, i) => (
-              <div key={i} className={h-2 w-16 rounded-full } />
+              <div key={i} className={`h-2 w-16 rounded-full ${i < questionNumber ? 'bg-brand-600' : 'bg-slate-200'}`} />
             ))}
           </div>
           <span className="text-sm font-medium text-slate-500">Question {questionNumber} of {maxQuestions}</span>
         </div>
 
         <Card className="text-center py-16 space-y-8">
-          <div className={w-24 h-24 rounded-full flex items-center justify-center mx-auto transition-colors }>
+          <div className={`w-24 h-24 rounded-full flex items-center justify-center mx-auto transition-colors ${isRecording ? 'bg-red-100 animate-pulse' : 'bg-brand-100'}`}>
             <Mic className={isRecording ? 'text-red-600' : 'text-brand-600'} size={40} />
           </div>
           

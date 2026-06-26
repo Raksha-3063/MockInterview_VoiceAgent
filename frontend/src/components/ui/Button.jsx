@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 
 export const Button = ({ children, variant = 'primary', className = '', ...props }) => {
   const baseStyle = "px-6 py-2 rounded-xl font-medium transition-all duration-200 flex items-center justify-center gap-2";
@@ -9,7 +9,7 @@ export const Button = ({ children, variant = 'primary', className = '', ...props
     ghost: "bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900"
   };
   return (
-    <button className={$baseStyle  } {...props}>
+    <button className={`${baseStyle} ${variants[variant]} ${className}`} {...props}>
       {children}
     </button>
   );

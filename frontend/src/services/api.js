@@ -1,4 +1,4 @@
-﻿import axios from 'axios';
+import axios from 'axios';
 
 const api = axios.create({
   baseURL: 'http://localhost:8000/api',
@@ -38,6 +38,6 @@ export const submitAnswer = async (sessionId, audioBlob) => {
 };
 
 export const getReport = async (sessionId) => {
-  const response = await api.get(/interview/report/);
+  const response = await api.get(`/interview/report/${sessionId}`);
   return response.data.report_markdown;
 };

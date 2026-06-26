@@ -1,0 +1,10 @@
+- generic [ref=e3]:
+  - navigation [ref=e4]:
+    - generic [ref=e5]:
+      - img [ref=e6]
+      - generic [ref=e10]: InterviewVoice AI
+  - main [ref=e11]:
+    - generic [ref=e13]:
+      - heading "Ace Your Next Interview with AI" [level=1] [ref=e14]
+      - paragraph [ref=e15]: Experience hyper-realistic voice interviews tailored to your resume. Get instant, professional feedback and actionable learning roadmaps.
+      - button "Start Mock Interview" [ref=e17]

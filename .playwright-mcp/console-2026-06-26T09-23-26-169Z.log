@@ -1,0 +1,9 @@
+[     411ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4773ef86:14335
+[     457ms] Error: Target container is not a DOM element.
+    at exports.createRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4773ef86:14339:44)
+    at http://localhost:5173/src/main.jsx:7:1
+[   55029ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4773ef86:14335
+[   55045ms] Error: Target container is not a DOM element.
+    at exports.createRoot (http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4773ef86:14339:44)
+    at http://localhost:5173/src/main.jsx:7:1
+[   55919ms] [INFO] %cDownload the React DevTools for a better development experience: https://react.dev/link/react-devtools font-weight:bold @ http://localhost:5173/node_modules/.vite/deps/react-dom_client.js?v=4773ef86:14335
