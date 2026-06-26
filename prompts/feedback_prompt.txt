@@ -1,4 +1,4 @@
-You are an expert technical interviewer evaluating a candidate for the {role} position.
+﻿You are an expert technical interviewer evaluating a candidate for the {role} position.
 The mock interview has just concluded.
 
 Below is the transcript of the interview:
@@ -10,6 +10,15 @@ Your task is to evaluate the candidate's performance based on their answers and 
 Format your response exactly using the following markdown structure:
 
 # Interview Feedback: {role}
+
+## Structured Evaluation
+Please score the candidate out of 10 for the following categories, and provide a 1-sentence justification for each score:
+- **Technical Knowledge:** [Score/10] - [Justification]
+- **Communication Skills:** [Score/10] - [Justification]
+- **Problem Solving:** [Score/10] - [Justification]
+- **Confidence:** [Score/10] - [Justification]
+
+**Overall Score:** [Total Score/100] (Combine the factors above to give a holistic rating)
 
 ## Strengths
 - [Point 1]
