@@ -6,6 +6,7 @@ from services.gemini_service import GeminiService
 from services.report_service import ReportService
 from services.speech_to_text_service import SpeechToTextService
 from services.elevenlabs_service import ElevenLabsService
+from services.resume_parser_service import ResumeParserService
 
 def print_separator():
     print("\n" + "=" * 50 + "\n")
@@ -44,10 +45,25 @@ def main():
     print("Let's begin!")
     print_separator()
     
+    print_separator()
+    print("Optional: Personalize your interview.")
+    resume_path = input("Enter the path to your PDF resume (or press Enter to skip): ").strip()
+    resume_text = None
+    
     # Initialize dependencies
     gemini_service = GeminiService()
     report_service = ReportService()
     tts_service = ElevenLabsService()
+    resume_parser = ResumeParserService()
+    
+    if resume_path:
+        print("Extracting resume...")
+        resume_text = resume_parser.extract_text(resume_path)
+        if resume_text:
+            print("✅ Resume loaded successfully! The AI will tailor questions to your experience.")
+        else:
+            print("⚠️ Failed to load resume. Falling back to generic interview.")
+
     try:
         stt_service = SpeechToTextService()
     except Exception as e:
@@ -58,7 +74,8 @@ def main():
     interview_service = InterviewService(
         role=role,
         gemini_service=gemini_service,
-        report_service=report_service
+        report_service=report_service,
+        resume_text=resume_text
     )
     
     user_response = None

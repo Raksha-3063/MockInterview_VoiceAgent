@@ -3,10 +3,11 @@ from services.gemini_service import GeminiService
 from services.report_service import ReportService
 
 class InterviewService:
-    def __init__(self, role: str, gemini_service: GeminiService, report_service: ReportService):
+    def __init__(self, role: str, gemini_service: GeminiService, report_service: ReportService, resume_text: str = None):
         self.role = role
         self.gemini_service = gemini_service
         self.report_service = report_service
+        self.resume_text = resume_text
         
         self.max_questions = 5
         self.current_question_number = 1
@@ -44,12 +45,18 @@ class InterviewService:
 
         interviewer_prompt_template = self.prompts_cache["interviewer"]
         
+        # Prepare resume context string
+        resume_context = ""
+        if self.resume_text:
+            resume_context = f"\nCandidate's Resume Text for Personalization:\n---\n{self.resume_text}\n---\n"
+
         # Fill in the placeholders
         prompt_text = interviewer_prompt_template.format(
             role=self.role,
             question_number=self.current_question_number,
             history=self.format_history(),
-            user_response=user_response if user_response else "N/A - Start the interview with the first question."
+            user_response=user_response if user_response else "N/A - Start the interview with the first question.",
+            resume_context=resume_context
         )
 
         if self.current_question_number == 1:
